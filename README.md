@@ -59,3 +59,26 @@ restarts. Use `docker compose --profile explorer logs explorer` for run errors.
 To reproduce the explorer smoke check on the running local app, use
 `python3 scripts/verify_explorer.py`. It loads and replays the bundled sample
 and verifies the search, regional grid and viewport results.
+
+## Explorer screenshots
+
+Captured on Linux against the full 34,125-zone load.
+
+**Overview** — live row count, repair count and output CRS read from PostGIS.
+
+![Explorer overview](docs/screenshots/01-overview.png)
+
+**Workflow** — the ingestion pipeline step by step. This run is a sample replay
+on an already-loaded database, so it reports `0 written · 25 unchanged`.
+
+![Ingestion workflow](docs/screenshots/02-workflow.png)
+
+**Map Explorer** — all 34,125 zones grouped into 1,254 grid cells at wide zoom,
+coloured by reference land value.
+
+![Map explorer](docs/screenshots/03-map-explorer.png)
+
+**Zone lookup** — searching zone `03620027` returns its polygon and attributes
+straight from `iris_staging.land_value_zones`.
+
+![Zone detail](docs/screenshots/04-zone-detail.png)
