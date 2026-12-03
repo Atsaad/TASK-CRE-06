@@ -1,0 +1,16 @@
+endpoint=https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs layer=boris:BR_BodenrichtwertZonal page_size=500
+validated 2500 records
+validated 5000 records
+validated 7500 records
+validated 10000 records
+validated 12500 records
+validated 15000 records
+validated 17500 records
+validated 20000 records
+validated 22500 records
+validated 25000 records
+validated 27500 records
+validated 30000 records
+validated 32500 records
+completed 34125 distinct records
+urn:ogc:def:crs:EPSG::25832 Polygon 2024-01-01 34125

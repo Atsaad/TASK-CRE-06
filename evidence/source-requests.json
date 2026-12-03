@@ -1,0 +1,23 @@
+[
+  {
+    "name": "specified_capabilities",
+    "url": "https://gds.hessen.de/wfs/boris?service=WFS&version=2.0.0&request=GetCapabilities",
+    "checked_at": "2026-12-02T21:57:36.469743+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "specified_schema",
+    "url": "https://gds.hessen.de/wfs/boris?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=he_boris_bodenrichtwerte",
+    "checked_at": "2026-12-02T21:57:36.471133+00:00",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "published_2024_capabilities",
+    "url": "https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "checked_at": "2026-12-02T21:57:36.471638+00:00",
+    "status": 200,
+    "final_url": "https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs?service=WFS&version=2.0.0&request=GetCapabilities",
+    "bytes": 21523,
+    "content_type": "text/xml; charset=utf-8"
+  }
+]

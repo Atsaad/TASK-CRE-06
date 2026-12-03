@@ -1,0 +1,47 @@
+{
+  "hits": {
+    "url": "https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=boris%3ABR_BodenrichtwertZonal&resultType=hits",
+    "size_bytes": 360,
+    "matched": "34125",
+    "returned": "0"
+  },
+  "sample": {
+    "url": "https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=boris%3ABR_BodenrichtwertZonal&count=25&startIndex=0",
+    "size_bytes": 213893,
+    "matched": "unknown",
+    "returned": "25",
+    "distinct_ids": 25,
+    "missing_ids": 0,
+    "distinct_zone_numbers": 25,
+    "missing_zone_numbers": 0,
+    "dates": [
+      "2024-01-01"
+    ],
+    "geometry": [
+      "Polygon"
+    ],
+    "crs": [
+      "urn:ogc:def:crs:EPSG::25832"
+    ]
+  },
+  "sample-next": {
+    "url": "https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=boris%3ABR_BodenrichtwertZonal&count=25&startIndex=25",
+    "size_bytes": 288271,
+    "matched": "unknown",
+    "returned": "25",
+    "distinct_ids": 25,
+    "missing_ids": 0,
+    "distinct_zone_numbers": 25,
+    "missing_zone_numbers": 0,
+    "dates": [
+      "2024-01-01"
+    ],
+    "geometry": [
+      "Polygon"
+    ],
+    "crs": [
+      "urn:ogc:def:crs:EPSG::25832"
+    ]
+  },
+  "page_overlap_ids": 0
+}

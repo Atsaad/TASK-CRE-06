@@ -1,0 +1,36 @@
+NOTICE:  extension "postgis" already exists, skipping
+CREATE EXTENSION
+REVOKE
+REVOKE
+CREATE ROLE
+CREATE SCHEMA
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+GRANT
+GRANT
+GRANT
+ALTER ROLE
+        postgres_version        | postgis_version 
+--------------------------------+-----------------
+ 16.4 (Debian 16.4-1.pgdg110+2) | 3.4.3
+(1 row)
+
+SET
+BEGIN
+INSERT 0 1
+ rows_loaded | valid_epsg_25832 
+-------------+------------------
+           1 |                1
+(1 row)
+
+NOTICE:  wrong SRID rejected
+DO
+NOTICE:  public write rejected
+NOTICE:  staging delete rejected
+ROLLBACK
+ rows_after_rollback 
+---------------------
+                   0
+(1 row)
+

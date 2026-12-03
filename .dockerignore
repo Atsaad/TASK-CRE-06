@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!iris/
+!iris/**
+!tests/
+!tests/**
+**/__pycache__

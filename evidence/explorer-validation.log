@@ -1,0 +1,16 @@
+Cold grid: HTTP 200, 2.324915s
+Explorer pages available, sample replay unchanged: 25
+Stored rows: 34125; regional map cells: 1254
+Real zone 30190200: 4.7 EUR/m²; viewport returned polygons
+test_duplicate_page_is_detected_before_its_rows_are_yielded (test_extract.ExtractTests.test_duplicate_page_is_detected_before_its_rows_are_yielded) ... ok
+test_early_empty_page_is_an_error (test_extract.ExtractTests.test_early_empty_page_is_an_error) ... ok
+test_ogc_exception_is_not_treated_as_an_empty_page (test_extract.ExtractTests.test_ogc_exception_is_not_treated_as_an_empty_page) ... ok
+test_real_fixture_preserves_holes_and_attributes (test_extract.ExtractTests.test_real_fixture_preserves_holes_and_attributes) ... ok
+test_repairs_are_attempted_for_every_real_fixture_shape (test_transform.TransformTests.test_repairs_are_attempted_for_every_real_fixture_shape) ... ok
+test_same_real_shape_reencoded_in_epsg_4326_is_projected_back (test_transform.TransformTests.test_same_real_shape_reencoded_in_epsg_4326_is_projected_back) ... ok
+test_unknown_crs_reports_real_feature_identifier (test_transform.TransformTests.test_unknown_crs_reports_real_feature_identifier) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.297s
+
+OK

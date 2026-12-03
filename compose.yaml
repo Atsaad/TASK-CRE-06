@@ -1,0 +1,39 @@
+name: task-cre-06
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: iris
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: local-admin-only
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/20-iris-staging.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "iris"]
+      interval: 3s
+      timeout: 5s
+      retries: 45
+  ingest:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://iris_ingest:local-ingest-only@db:5432/iris
+    depends_on:
+      db:
+        condition: service_healthy
+  explorer:
+    profiles: [explorer]
+    build: .
+    entrypoint: ["python", "-m", "iris.explorer"]
+    command: []
+    environment:
+      DATABASE_URL: postgresql://iris_ingest:local-ingest-only@db:5432/iris
+    ports:
+      - "127.0.0.1:${IRIS_EXPLORER_PORT:-48726}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

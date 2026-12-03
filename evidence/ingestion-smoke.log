@@ -1,0 +1,48 @@
+ Container task-cre-06-verification-db-1 Running 
+ Container task-cre-06-verification-db-1 Waiting 
+ Container task-cre-06-verification-db-1 Healthy 
+ Container task-cre-06-verification-ingest-run-f21dd22f0f3c Creating 
+ Container task-cre-06-verification-ingest-run-f21dd22f0f3c Created 
+test_duplicate_page_is_detected_before_its_rows_are_yielded (test_extract.ExtractTests.test_duplicate_page_is_detected_before_its_rows_are_yielded) ... ok
+test_early_empty_page_is_an_error (test_extract.ExtractTests.test_early_empty_page_is_an_error) ... ok
+test_ogc_exception_is_not_treated_as_an_empty_page (test_extract.ExtractTests.test_ogc_exception_is_not_treated_as_an_empty_page) ... ok
+test_real_fixture_preserves_holes_and_attributes (test_extract.ExtractTests.test_real_fixture_preserves_holes_and_attributes) ... ok
+test_repairs_are_attempted_for_every_real_fixture_shape (test_transform.TransformTests.test_repairs_are_attempted_for_every_real_fixture_shape) ... ok
+test_same_real_shape_reencoded_in_epsg_4326_is_projected_back (test_transform.TransformTests.test_same_real_shape_reencoded_in_epsg_4326_is_projected_back) ... ok
+test_unknown_crs_reports_real_feature_identifier (test_transform.TransformTests.test_unknown_crs_reports_real_feature_identifier) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.426s
+
+OK
+ Container task-cre-06-verification-db-1 Running 
+ Container task-cre-06-verification-db-1 Waiting 
+ Container task-cre-06-verification-db-1 Healthy 
+ Container task-cre-06-verification-ingest-run-abeda05179ac Creating 
+ Container task-cre-06-verification-ingest-run-abeda05179ac Created 
+BORIS endpoint=https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs layer=boris:BR_BodenrichtwertZonal mode=fixture
+ Container task-cre-06-verification-db-1 Running 
+ Container task-cre-06-verification-db-1 Waiting 
+ Container task-cre-06-verification-db-1 Healthy 
+ Container task-cre-06-verification-ingest-run-9e65cb2db336 Creating 
+ Container task-cre-06-verification-ingest-run-9e65cb2db336 Created 
+BORIS endpoint=https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs layer=boris:BR_BodenrichtwertZonal mode=fixture
+ Container task-cre-06-verification-db-1 Running 
+ Container task-cre-06-verification-db-1 Waiting 
+ Container task-cre-06-verification-db-1 Healthy 
+ Container task-cre-06-verification-ingest-run-97e916104b4f Creating 
+ Container task-cre-06-verification-ingest-run-97e916104b4f Created 
+BORIS endpoint=https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs layer=boris:BR_BodenrichtwertZonal mode=fixture
+First load:  {"discarded_components": 0, "input_repaired": 0, "invalid": 0, "processed": 25, "staging_repaired": 0, "staging_rows": 25, "unchanged": 0, "written": 25, "wrong_srid": 0}
+Second load: {"discarded_components": 0, "input_repaired": 0, "invalid": 0, "processed": 25, "staging_repaired": 0, "staging_rows": 25, "unchanged": 25, "written": 0, "wrong_srid": 0}
+Update test: {"discarded_components": 0, "input_repaired": 0, "invalid": 0, "processed": 25, "staging_repaired": 0, "staging_rows": 25, "unchanged": 24, "written": 1, "wrong_srid": 0}
+Before and after the second load: 25|46d77756690513620497ffef2764f447|25
+ Container task-cre-06-verification-db-1 Running 
+ Container task-cre-06-verification-db-1 Waiting 
+ Container task-cre-06-verification-db-1 Healthy 
+ Container task-cre-06-verification-ingest-run-a89bb76439a1 Creating 
+ Container task-cre-06-verification-ingest-run-a89bb76439a1 Created 
+BORIS endpoint=https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs layer=boris:BR_BodenrichtwertZonal mode=fixture
+Ingestion failed: [Errno 2] No such file or directory: '/missing/boris.gml'
+
+Missing fixture correctly failed

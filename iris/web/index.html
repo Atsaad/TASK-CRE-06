@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10262f">
+  <title>Hessen Land Value Explorer</title>
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/leaflet.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Hessen Land Value Explorer home">
+        <span class="logo" data-icon="logo"></span>
+        <span>Hessen<span class="brand-sub">LAND VALUE EXPLORER</span></span>
+      </a>
+      <nav class="navigation" aria-label="Project pages">
+        <a href="/" data-route="overview"><span data-icon="overview"></span>Overview</a>
+        <a href="/workflow" data-route="workflow"><span data-icon="workflow"></span>Workflow</a>
+        <a href="/map" data-route="map"><span data-icon="map"></span>Map Explorer</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="task-label">TASK-CRE-06</span>
+        <span>Developed by Abdullah Saad</span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumb"><span>Project</span><span class="slash">/</span><strong id="crumb">Overview</strong></div>
+        <span class="connection" id="connection"><i></i>Checking database</span>
+      </header>
+      <main>
+        <section class="page" id="overview" hidden>
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="hero-kicker"><span></span>BORIS HESSEN <b>·</b> 2024 DATASET</div>
+              <h1>Hessen Land<br>Value Explorer</h1>
+              <p>Explore official land value zones across Hessen and follow how the source data becomes a validated spatial dataset.</p>
+              <div class="actions">
+                <a class="button primary" href="/map"><span data-icon="map"></span>Explore map</a>
+                <a class="button inverse" href="/workflow">View workflow</a>
+              </div>
+            </div>
+            <div class="hero-plot" role="img" aria-label="Grid of real BORIS land value zones across Hessen"></div>
+            <div class="plot-caption">HESSEN, DE <span></span> EPSG:25832</div>
+          </div>
+          <div class="metrics" aria-label="Verified reference run">
+            <article><span class="metric-icon" data-icon="layers"></span><div><span>Land value zones</span><strong>34,125</strong></div></article>
+            <article><span class="metric-icon" data-icon="check"></span><div><span>Geometries repaired</span><strong>41</strong></div></article>
+            <article><span class="metric-icon" data-icon="target"></span><div><span>Output coordinate system</span><strong>EPSG:25832</strong></div></article>
+          </div>
+          <div class="overview-grid">
+            <article class="card source-card">
+              <span class="eyebrow">DATA SOURCE</span><h2>BORIS Hessen 2024</h2>
+              <p>The specified WFS returned HTTP 404. This project uses Hessen’s published 2024 zonal dataset. Its values describe standardized land conditions as of 1 January 2024.</p>
+              <a class="text-link" href="https://www.geoportal.hessen.de/spatial-objects/864" target="_blank" rel="noreferrer">Official source and license <span data-icon="external"></span></a>
+            </article>
+            <article class="card">
+              <span class="eyebrow">VALIDATION</span><h2>Built to run again</h2>
+              <p>The reference load stored 34,125 unique, valid zones. Repeating the 25-zone real sample wrote zero rows and preserved the original load timestamps.</p>
+              <a class="text-link" href="/workflow">See how it runs</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="workflow" hidden>
+          <div class="page-heading"><span class="eyebrow">INGESTION</span><h1>Workflow</h1><p>Run the BORIS pipeline and follow the data from source to PostGIS.</p></div>
+          <div class="workflow-grid">
+            <article class="card flow-card">
+              <div class="card-top"><div><h2>Pipeline steps</h2><p id="flow-subtitle">Start a run to see its progress here.</p></div><span class="badge" id="job-state">Ready</span></div>
+              <ol class="steps" id="steps"></ol>
+              <div id="run-feedback" class="notice" role="status" hidden></div>
+            </article>
+            <div class="workflow-side">
+              <article class="card settings">
+                <h2>Run settings</h2>
+                <fieldset><legend>Data scope</legend>
+                  <label class="mode"><input type="radio" name="mode" value="sample" checked><span><strong>Real sample</strong><small>25 zones · reads the bundled GML</small></span></label>
+                  <label class="mode"><input type="radio" name="mode" value="live"><span><strong>Full WFS dataset</strong><small>34,125 zones in the reference run</small></span></label>
+                </fieldset>
+                <button class="button primary" id="run" type="button" disabled><span data-icon="play"></span>Run ingestion</button>
+              </article>
+              <article class="card settings">
+                <h2>Local environment</h2>
+                <dl class="facts"><div><dt>Database</dt><dd id="workflow-db">Checking</dd></div><div><dt>Stored zones</dt><dd id="stored-count">—</dd></div><div><dt>Target schema</dt><dd><code>iris_staging</code></dd></div><div><dt>Output CRS</dt><dd>EPSG:25832</dd></div></dl>
+                <details><summary>Docker startup command</summary><code class="command">docker compose --profile explorer up --build -d explorer</code></details>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="map" hidden>
+          <div class="page-heading map-heading">
+            <div><span class="eyebrow">BORIS HESSEN · 01 JAN 2024</span><h1>Map Explorer</h1><p>Find a zone and inspect its reference land value.</p></div>
+            <form class="search" id="zone-search">
+              <label class="sr-only" for="zone-number">Eight-digit zone number</label>
+              <span data-icon="search"></span><input id="zone-number" name="number" placeholder="Zone no. e.g. 03620027" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required>
+              <button type="submit">Find zone</button>
+            </form>
+          </div>
+          <div id="map-feedback" class="notice" role="status" hidden></div>
+          <div class="map-grid">
+            <div class="map-frame">
+              <div id="zone-map" aria-label="Interactive BORIS Hessen land value map"></div>
+              <div class="map-toolbar"><button class="map-reset" type="button" id="reset-map"><span data-icon="target"></span>Reset view</button></div>
+              <div class="map-note" id="map-note" role="status">Loading zones…</div>
+            </div>
+            <aside class="card map-panel" aria-label="Zone details">
+              <div id="zone-detail" aria-live="polite">
+                <span class="metric-icon" data-icon="target"></span>
+                <h2>Zone details</h2><p>Select a zone on the map or search by its eight-digit number.</p>
+              </div>
+              <div class="legend"><h3>Reference land value</h3><span class="legend-unit">EUR per m²</span>
+                <ul>
+                  <li><i style="--swatch:#79c9ba"></i>Under €50</li><li><i style="--swatch:#40ae9d"></i>€50–149</li>
+                  <li><i style="--swatch:#27868b"></i>€150–399</li><li><i style="--swatch:#5263a0"></i>€400–999</li>
+                  <li><i style="--swatch:#40346e"></i>€1,000 and up</li>
+                </ul>
+                <p>At wide zoom levels, each grid point shows the mean of zones in that cell.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

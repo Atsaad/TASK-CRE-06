@@ -1,0 +1,19 @@
+        postgres_version        | postgis_version 
+--------------------------------+-----------------
+ 16.4 (Debian 16.4-1.pgdg110+2) | 3.4.3
+(1 row)
+
+ stored | unique_keys | valid | correct_srid | repaired 
+--------+-------------+-------+--------------+----------
+  34125 |       34125 | 34125 |        34125 |       41
+(1 row)
+
+    feature_id    | zone_number | reference_date | land_value_eur_m2 | geometry_repaired | geometry_type | srid  |  area_m2  
+------------------+-------------+----------------+-------------------+-------------------+---------------+-------+-----------
+ DEHE05970001zIfy | 03620027    | 2024-01-01     |             140.0 | t                 | MULTIPOLYGON  | 25832 | 115391.64
+ DEHE05970001zIgN | 03620019    | 2024-01-01     |             250.0 | t                 | MULTIPOLYGON  | 25832 |  13009.48
+ DEHE06120002Ky5d | 30060001    | 2024-01-01     |             310.0 | t                 | MULTIPOLYGON  | 25832 | 591130.92
+ DEHE06120002Kydl | 30740051    | 2024-01-01     |             115.0 | t                 | MULTIPOLYGON  | 25832 |  19675.97
+ DEHE06120002KydW | 30740009    | 2024-01-01     |             145.0 | t                 | MULTIPOLYGON  | 25832 | 180735.53
+(5 rows)
+

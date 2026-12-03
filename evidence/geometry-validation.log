@@ -1,0 +1,15 @@
+Shapely 2.1.2, GEOS 3.13.1, pyproj 3.7.2
+processed 2500 records
+processed 5000 records
+processed 7500 records
+processed 10000 records
+processed 12500 records
+processed 15000 records
+processed 17500 records
+processed 20000 records
+processed 22500 records
+processed 25000 records
+processed 27500 records
+processed 30000 records
+processed 32500 records
+{"discarded_components": 0, "output_geometry": "MultiPolygon", "processed": 34125, "repaired": 41, "target_srid": 25832, "zones_with_discarded_components": 0}

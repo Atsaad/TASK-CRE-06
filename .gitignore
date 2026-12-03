@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.venv/
+.pytest_cache/
+.DS_Store
+
+# Internal agent handoff notes, not part of the deliverable
+TASK-CRE-06-Claude-handoff.txt

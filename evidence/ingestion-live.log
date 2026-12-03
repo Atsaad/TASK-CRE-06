@@ -1,0 +1,17 @@
+ Container task-cre-06-verification-db-1 Running 
+ Container task-cre-06-verification-db-1 Waiting 
+ Container task-cre-06-verification-db-1 Healthy 
+ Container task-cre-06-verification-ingest-run-367ab1a2a391 Creating 
+ Container task-cre-06-verification-ingest-run-367ab1a2a391 Created 
+BORIS endpoint=https://www.gds.hessen.de/wfs2/boris/cgi-bin/brw/2024/wfs layer=boris:BR_BodenrichtwertZonal mode=live
+{"discarded_components": 0, "input_repaired": 41, "invalid": 0, "processed": 34125, "staging_repaired": 41, "staging_rows": 34125, "unchanged": 25, "written": 34100, "wrong_srid": 0}
+        postgres_version        | postgis_version 
+--------------------------------+-----------------
+ 16.4 (Debian 16.4-1.pgdg110+2) | 3.4.3
+(1 row)
+
+ stored | unique_ids | valid | correct_srid | repaired 
+--------+------------+-------+--------------+----------
+  34125 |      34125 | 34125 |        34125 |       41
+(1 row)
+
