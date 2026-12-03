@@ -6,3 +6,7 @@ __pycache__/
 
 # Internal agent handoff notes, not part of the deliverable
 TASK-CRE-06-Claude-handoff.txt
+
+# Local credential file, never commit
+token do not puhs.txt
+*token*.txt
